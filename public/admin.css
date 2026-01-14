@@ -1,0 +1,100 @@
+/* ====== RESET ====== */
+body {
+  font-family: Arial, sans-serif;
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+  background-image: url('https://images.pexels.com/photos/127873/pexels-photo-127873.jpeg');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  min-height: 100vh;
+}
+
+/* ====== HEADER STYLING ====== */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(12px);
+  padding: 10px 40px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.header .logo img {
+  height: 50px;
+  width: auto;
+  transition: transform 0.3s ease;
+}
+
+.header .logo img:hover {
+  transform: scale(1.05);
+}
+
+/* ====== NAVBAR LINKS ====== */
+.navbar {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+}
+
+.navbar a {
+  text-decoration: none;
+  color: #020202;
+  font-weight: 500;
+  position: relative;
+  transition: color 0.3s ease;
+}
+
+.navbar a:hover {
+  color: #00bcd4;
+}
+
+/* Add underline hover effect */
+.navbar a::after {
+  content: "";
+  position: absolute;
+  width: 0%;
+  height: 2px;
+  left: 0;
+  bottom: -4px;
+  background-color: #00bcd4;
+  transition: width 0.3s ease;
+}
+
+.navbar a:hover::after {
+  width: 100%;
+}
+
+/* ====== LOGOUT BUTTON ====== */
+#logout button {
+  border: none;
+  background-color: #00bcd4;
+  color: white;
+  padding: 7px 14px;
+  border-radius: 4px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+
+#logout button:hover {
+  background-color: #0097a7;
+  transform: translateY(-2px);
+}
+
+/* ====== CONTAINER ====== */
+.container {
+  padding: 40px 40px;
+  background-color: #f9f9f9;
+  min-height: calc(100vh - 80px);
+  color: #333;
+}
+
+.container h1, 
+.container p {
+  margin-bottom: 15px;
+}

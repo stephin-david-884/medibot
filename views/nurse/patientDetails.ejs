@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title><%= title %></title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+  <!-- Font Awesome -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet"/>
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="/css/nurse/patientDetails.css" />
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg glass-navbar">
+    <div class="container-fluid px-4">
+      <a class="navbar-brand text-white" href="/nurse/dashboard">MEDIBOT</a>
+      <button class="navbar-toggler bg-light" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+        <ul class="navbar-nav">
+          <li class="nav-item"><a class="nav-link text-white active" href="/nurse/dashboard">Home</a></li>
+          <li class="nav-item"><a class="nav-link text-white" href="/nurse/medicines">Medicine</a></li>
+          <li class="nav-item"><a class="nav-link text-white" href="#">Profile</a></li>
+          <li class="nav-item"><a class="nav-link text-white" href="/nurse/logout">Logout</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Container -->
+  <div class="container mt-5">
+    <div class="glass-box p-4 rounded shadow-lg text-dark">
+      <h2 class="mb-4 text-center"><i class="fa-solid fa-user-injured me-2"></i><%= patient.name %></h2>
+
+      <p><strong>Age:</strong> <%= patient.age %> | <strong>Gender:</strong> <%= patient.gender %></p>
+      <p><strong>Room:</strong> <%= patient.room || "-" %> | <strong>Doctor:</strong> <%= patient.doctorName %></p>
+      <p><strong>Disease:</strong> <%= patient.disease || "-" %> | <strong>Admitted:</strong> <%= patient.admitted ? "Yes" : "No" %></p>
+
+      <h4 class="mt-4 mb-3"><i class="fa-solid fa-pills me-2"></i>Medicines</h4>
+
+      <% if (patient.medicines.length > 0) { %>
+        <div class="table-responsive">
+          <table class="table table-hover table-bordered text-dark align-middle glass-table">
+            <thead class="table-light text-dark">
+              <tr>
+                <th>Medicine</th>
+                <th>Dosage</th>
+                <th>Timings</th>
+              </tr>
+            </thead>
+            <tbody>
+              <% patient.medicines.forEach(med => { %>
+                <tr>
+                  <td><%= med.name %></td>
+                  <td><%= med.dosage %></td>
+                  <td><%= med.timings.join(", ") %></td>
+                </tr>
+              <% }) %>
+            </tbody>
+          </table>
+        </div>
+      <% } else { %>
+        <p class="text-warning">No medicines assigned.</p>
+      <% } %>
+
+      <a href="/nurse/medicines" class="btn btn-success mt-4"><i class="fa-solid fa-arrow-left me-2"></i>Back to Medicines</a>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

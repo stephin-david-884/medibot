@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Link Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/css/all.min.css" />
+  <!-- Link Style CSS -->
+  <link rel="stylesheet" href="style.css">
+  <title>welcome to your health </title>
+</head>
+<style>
+    @import url("https://fonts.googleapis.com/css2?family=Besley:ital,wght@0,400;1,400;1,500&display=swap");
+
+/* Global Variables */
+:root {
+  --main: #ff041d;
+}
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Beslay", serif;
+  outline: none;
+  border: none;
+  transition: 0.3s all linear;
+  text-decoration: none;
+  text-transform: capitalize;
+  background-color: lightGray;
+  opacity: ;
+}
+*::selection {
+  background: var(--main);
+  color: #fff;
+}
+html {
+  font-size: 65.5%;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+  scroll-padding-top: 6rem;
+}
+section {
+  padding: 4rem 9%;
+}
+html::-webkit-scrollbar {
+  width: 10px;
+}
+html::-webkit-scrollbar-thumb {
+  background: #fff;
+}
+html::-webkit-scrollbar-track {
+  background: #fff;
+}
+.btn {
+  display: inline-block;
+  box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.7);
+  margin-top: 0.5rem;
+  padding: 0.5rem;
+  padding-left: 0.5rem;
+  position:center;
+  font-size: 1.8rem;
+  color: #fff;
+  border-radius: 0.5rem;
+}
+.btn span {
+  background: white;
+  color: #333;
+  margin-left: 0.5rem;
+  padding: 0.7rem 1rem;
+  border-radius: 0.3rem;
+}
+.btn:hover {
+  background: var(--main);
+  color: #fff;
+}
+.btn:hover span {
+  color: #fff;
+  background: gray;
+  margin-left: 1rem;
+}
+.heading {
+  text-align: center;
+  padding-bottom: 1rem;
+  font-size: 6rem;
+  letter-spacing: 0.2rem;
+  text-transform: uppercase;
+}
+.heading span {
+  color: var(--main);
+  text-transform: uppercase;
+}
+/* Header/Navbar Start */
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 9000;
+  padding: 2rem 2%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.7);
+  background: lightgray;
+}
+.header .logo img {
+  height: 5rem;
+}
+.header .navbar a {
+  color: #000;
+  margin: 0 1rem;
+  margin-left: 3.5rem;
+  font-size: 1.5rem;
+  text-align: center;
+  padding:.5px;
+}
+.header .navbar a:hover {
+  border-buttom: 0.5rem solid;
+  color: var(--main);
+}
+  
+.drop-down {
+  display:block;
+  width:100%;
+  position:absolute;
+  z-index:999;
+  display:none;
+}
+.drop-down ul {
+  display:flex;
+  margin:10px;
+}
+.dropdown .ul li{
+  width:100%;
+}
+
+  
+  
+
+#menuBtn {
+  background: lightgray;
+  top: 0.1rem;
+  margin-left: 0.4rem;
+  gap: 0.5rem;
+  font-size: 1.8rem;
+  color: #000;
+  padding: 1rem 1.5rem;
+  border-radius: 0.7rem;
+  display: relative;
+}
+
+/* Header/Navbar End */
+
+/* Home Section Start */
+.home {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.5rem;
+  padding-top: 12rem;
+}
+.home .img,
+.home .content {
+  flex: 1 1 45rem;
+  position: left;
+}
+.home .img img {
+  width: 100%;
+}
+.home .content h3 {
+  font-size: 5rem;
+  line-height: 1.8;
+  text-shadow: 0.5rem 0 0.5rem rgba(0, 0, 0, 0.1);
+  color: #000;
+}
+.home .content p {
+  font-size: 2rem;
+  color: #fff;
+  padding: 1rem 0;
+  line-height: 1.8;
+}
+/* Home Section End */
+
+/* About us Section Start */
+.about .row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+}
+.about .row .img,
+.about .row .content {
+  flex: 1 1 45rem;
+}
+.about .row .content h3 {
+  font-size: 4rem;
+  line-height: 1.8;
+  font-weight: 800;
+  color: #fff;
+}
+.about .row .content p {
+  padding: 1rem 0;
+  color: #fff;
+  font-size: 1.5rem;
+  line-height: 1.8;
+}
+.about .icons {
+  padding-top: 2.1rem;
+}
+.about .icons i {
+  font-size: 3rem;
+  line-height: 3.5rem;
+  height: 5rem;
+  width: 4rem;
+  color: #fff;
+  border: 0rem;
+  border-radius: 0.3rem;
+  margin: 0.3rem;
+  cursor: pointer;
+}
+.about.icons i:hover {
+  background: var(--main);
+  color: #fff;
+}
+.about.row .img img {
+  width: 110%;
+  gap: 1rem;
+}
+/* About us Section End */
+
+/* Icon Section Start */
+.IconContainer {
+  margin-bottom: 200px;
+}
+.IconContainer {
+  display: flex;
+  grid-template-columns: repeat(auto-fit, minmax(50rem, 0.5fr));
+  gap: 2rem;
+  padding-top: 6rem;
+  padding-bottom: 4rem;
+}
+.IconContainer .icons {
+  box-shadow: 0.5rem 0.8rem 1.3rem rgba(0, 0, 0, 0.9);
+  border: 0.2rem;
+  border-radius: 0.5rem;
+  text-align: center;
+  padding: 2.5rem;
+}
+.IconContainer .icons:hover {
+  transform: scale(1.09);
+  cursor: pointer;
+}
+.IconContainer .icons i {
+  color: var(--main);
+  padding-bottom: 0.7rem;
+  font-size: 4.5rem;
+}
+.IconContainer .icons:hover i {
+  transform: scale(1.8);
+}
+.IconContainer .icons h3 {
+  font-size: 4.5rem;
+  color: #fff;
+  padding: 0.5rem 0;
+}
+.IconContainer .icons p {
+  font-size: 1.7rem;
+  color: #fff;
+}
+/* Icon Section End */
+
+/* Services Section Start */
+.services .Container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(50rem, 2fr));
+  gap: 15rem;
+}
+.services img {
+  border: 0.1rem solid var(--main);
+  height: 75rem;
+  width: 100%;
+  object-fit: cover;
+  margin-buttom: 1.5rem;
+  margin-top: 1.7rem;
+  padding-bottom: 1.5rem;
+}
+.services .Container h3 {
+  font-size: 2.5rem;
+  text-align: center;
+  padding: 1rem 0;
+  color: #fff;
+}
+.services .Container . p {
+  font-size: 2.5rem;
+  padding: 1rem 2rem;
+  color: #000;
+}
+.services .btn {
+  cursor: pointer;
+}
+/* Services Section End */
+/* Facilities section start */
+
+.Facilities .Container {
+  grid-template-columns: repeat(auto-fit, minmax(50rem, 20fr));
+  gap: 15rem;
+}
+.Facilities img {
+  border: 0rem solid var(--main);
+  border-radius: 0.5rem;
+  height: 70rem;
+  width: 100%;
+  margin-top: 1rem;
+  object-fit: fit;
+  margin-bottom: 1rem;
+}
+.Facilities .Container . img {
+  transform: scale(1.08);
+}
+.Facilities .Container h3 {
+  font-size: 2.5rem;
+  padding: 1rem 0;
+  text-align: center;
+  color: #fff;
+}
+}
+/* Facility Section End */
+
+/* Doctors Section Start */
+.doctors .boxContainer {
+  gap: 20rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(35rem, 20fr
+  color: #fff;
+}
+.doctors .boxContainer .box {
+  border-radius: 0.2rem;
+  text-align: center;
+  border: 0.1rem;
+  box-shadow: 0.2rem 0.5rem 1rem rgba(0, 0, 0, 0.9);
+}}
+.doctors img {
+  border: 0.5rem;
+}
+
+.doctors .boxContainer .box:hover {
+  transform: scale(1.03);
+  border-radius: 0.2rem;
+  height: 20rem;
+  width: 100%;
+  margin-top: 1rem;
+  object-fit: cover;
+  margin-bottom: 0.5rem;
+}
+
+.doctors .boxContainer .box h3 {
+  font-size: 2.5rem;
+}
+.doctors .box span {
+  font-size: 1.5rem;
+}
+.doctors .boxContainer .box .icons {
+  padding-top: 2.5rem;
+}
+.doctors .boxContainer .box .icons i {
+  font-size: 2rem;
+  line-height: 4rem;
+  height: 5.2rem;
+  width: 4rem;
+  color: #fff;
+  border: 0.1rem;
+  border-radius: 0.1rem;
+  margin: 0.3rem;
+  cursor: pointer;
+}
+.doctors .boxContainer .box .icons i:hover {
+  color: var(--main);
+}
+/* Doctors Section End */
+
+/* Contact Us Section Start */
+
+.Contact .row {
+  display: grid;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  align-items: center;
+  color: #fff;
+}
+.Contact.row .img {
+  flex: 1 1 45rem;
+}
+.contact .row .img img {
+  width: 110%;
+}
+.contact .row form {
+  flex: 1 1 45rem;
+  border: 1rem;
+  box-shadow: 0rem 0.5rem 1rem rgba(0, 0, 0, 0.7);
+  padding: 2rem;
+  text-align: center;
+  border-radius: 5rem;
+}
+.contact form h3 {
+  font-size: 30rem;
+  padding-bottom: 2rem;
+  color: #fff;
+}
+.contact form h4 {
+  text-align: center;
+  gap: 0.3rem;
+}
+.contact form .row {
+  width: 90rem;
+  margin: 0.2rem 0;
+  text-transform: none;
+  padding: 1rem;
+  font-size: 1.6rem;
+  border: 0rem;
+  height: 90rem;
+}
+.contact .icons {
+  padding-top: 2rem;
+}
+.contact .icons i {
+  font-size: 2rem;
+  line-height: 4.5rem;
+  height: 5rem;
+  width: 5rem;
+  color: #fff;
+  border: 0rem solid var(--main);
+  border-radius: 0rem;
+  margin: 0rem;
+  cursor: pointer;
+}
+.contact .icons i:hover {
+  background: var(--main);
+  color: #fff;
+}
+/* Contact Section End */
+
+/* Book Section Start */
+.book {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  align-items: center;
+  color: #fff;
+}
+.book .row .img {
+  flex: 1 1 40rem;
+}
+.book .row .img img {
+  width: 100%;
+}
+.book form h3 {
+  font-size: 25rem;
+  padding-bottom: 11rem;
+  text-align: center;
+  color: #fff;
+}
+.book {
+  width: 90rem;
+  margin: 0.1rem;
+  text-transform: none;
+  padding: 1.2rem;
+  font-size: 2rem;
+  border: 2rem;
+  text-align: center;
+  color: #000;
+}
+input[type="text"]::-webkit-input-placeholder,
+input[type="email"]::-webkit-input-placeholder,
+input[type="number"]::-webkit-input-placeholder,
+input[type="date"]::-webkit-input-placeholder {
+  color: #000;
+}
+
+.book .btn {
+  cursor: pointer;
+}
+
+#logout:hover{
+  cursor: pointer;
+}
+
+/* Book Section End */
+
+/* Media Query */
+@media (max-width: 998px) {
+  html {
+    font-size: 55%;
+  }
+  .header {
+    padding: 2.5rem;
+  }
+}
+@media (max-width: 668px) {
+  #menuBtn {
+    display: initial;
+  }
+  .header .navbar {
+    position: absolute;
+    top: 115%;
+    right: 2rem;
+    border-radius: 0.5rem;
+    box-shadow: 0 0.5rem 0.5rem rgba(0, 0, 0, 0.9);
+    border: 0.2rem solid #000;
+    background: #fff;
+    transform: scale(0);
+    transform-origin: top right;
+    opacity: 0;
+    width: 30rem;
+  }
+  .header .navbar.active {
+    opacity: 1;
+    transform: scale(1);
+    transition: 0.2s ease;
+  }
+  .header .navbar a {
+    display: block;
+    margin: 2.5rem;
+    font-size: 2rem;
+  }
+}
+@media (max-width: 450px) {
+  html {
+    font-size: 50%;
+  }
+}
+
+</style>
+
+<body>
+
+  <!-- Header/Navbar Start -->
+  <header class="header">
+    <a href="/admin" class="logo">
+      <img src='https://i.postimg.cc/kGHD3h2D/logo3.png'>
+    </a>
+    <nav class="navbar">
+      <a href="#Home">Home</a>
+      <a href=/admin/add-patient>Patients</a>
+      <a href=/admin/doctors>Doctors</a>
+      <a href=/admin/nurses>Nurses</a>
+      <a href="#Contact Us">Contact Us<i class="fas fa-caret-down"></i></a>
+      <a id="logout" href="/admin/logout"><button style="border: solid 1px #000000; padding: 5px; border-radius: 5px; background-color: #282828; color: #dad7d7;">Logout</button></a>
+      
+
+      <!-- <ul>
+        <li style="list-style-type: none;"><a href="#Book">Book now</a></li>
+      </ul> -->
+    </nav>
+
+      <!-- <div id="menuBtn" class="fas fa-bars"></div> -->
+
+  </header>
+  <!-- Header/Navbar End -->
+
+  <!-- Home Section Start -->
+  <section class="home" id="Home">
+
+    <div class="img">
+      <img src='https://i.postimg.cc/XqVtkXKb/doctor-nurses-special-equipment.png'>
+    </div>
+
+    <div class="content">
+      <h3>your health is, our priority </h3>
+      <p>we take care of your health consectetur adipisicing elit. Architecto atque amet, maiores quasi
+        perspiciatis velit! Lorem ipsum dolor sit amet.</p>
+      <a href="#" class="btn">Contact us <span class="fas fa-chevron-right"></span></a>
+
+    </div>
+
+  </section>
+  <!-- Home Section End -->
+
+  <!-- About us Section Start -->
+  <section class="about" id="About">
+    <h1 class="heading"><span>About</span> Us</h1>
+
+    <div class="row">
+
+      <div class="content">
+        <h3>God Give Life, & Doctor Saves Life</h3>
+        <p>hospital is a healthcare facility that provides specialized medical care, nursing care, and medical supplies for patients in need. It is a place for diagnosis, treatment, and housing of the sick and injured, and often serves as a center for medical research and teaching. Hospitals play a crucial role in emergencies, providing life-saving care and specialized treatments. <br>Lorem ipsum dolor sit amet consectetur adipisicing elit. Labore
+          fugit, rem laborum, repellendus minus dolorem perspiciatis sed assumenda maiores ducimus nihil
+          maxime aut debitis mollitia, soluta laudantium facilis beatae iusto?</p>
+        <a href="#" class="btn">Read More<span class="fas fa-chevron-right"></span></a>
+        <div class="icons">
+          <i class="fab fa-linkedin"></i>
+          <i class="fab fa-instagram"></i>
+          <i class="fab fa-twitter"></i>
+        </div>
+      </div>
+
+      <div class="img">
+        <img src='https://i.postimg.cc/wBKvxSRZ/images.jpg'>
+
+      </div>
+
+    </div>
+
+  </section>
+  <!-- About us Section End -->
+
+  <!-- Icons Section Start -->
+  <section class="IconContainer">
+
+    <div class="icons">
+      <i class="fas fa-user"></i>
+      <h3>10000+</h3>
+      <p>Satisfied Patients</p>
+    </div>
+
+    <div class="icons">
+      <i class="fas fa-hospital"></i>
+      <h3>100+</h3>
+      <p>Available Hospital</p>
+    </div>
+
+    <div class="icons">
+      <i class="fas fa-user-md"></i>
+      <h3>300+</h3>
+      <p>Doctors At Work</p>
+    </div>
+
+    <div class="icons">
+      <i class="fas fa-procedures"></i>
+      <h3>500+</h3>
+      <p>Bed Facilities</p>
+    </div>
+
+  </section>
+  <!-- Icons Section End -->
+
+  <!-- Doctors Section Start -->
+  <section class="doctors" id="Doctors">
+    <h1 class="heading">Our <span>Specialts</span></h1>
+
+    <div class="boxContainer">
+
+      <div class="box">
+        <img src='https://i.postimg.cc/CKvq4kMw/doc-1.jpg'>
+        <h3>Dr arun</h3>
+        <span>Our Expert</span>
+        <div class="icons">
+          <i class="fab fa-linkedin"></i>
+          <i class="fab fa-instagram"></i>
+          <i class="fab fa-twitter"></i>
+        </div>
+      </div>
+
+      <div class="box">
+        <img src="images/doc-2.jpg" alt="">
+        <h3>Dr gowri</h3>
+        <span>Our Expert</span>
+        <div class="icons">
+          <i class="fab fa-linkedin"></i>
+          <i class="fab fa-instagram"></i>
+          <i class="fab fa-twitter"></i>
+        </div>
+      </div>
+
+      <div class="box">
+        <img src="images/doc-3.jpg" alt="">
+        <h3>Dr Ramesh</h3>
+        <span>senior heart specialist </span>
+        <div class="icons">
+          <i class="fab fa-linkedin"></i>
+          <i class="fab fa-instagram"></i>
+          <i class="fab fa-twitter"></i>
+        </div>
+      </div>
+
+      <div class="box">
+        <img src="images/doc-4.jpg" alt="">
+        <h3>Dr narayan</h3>
+        <span>Our Expert</span>
+        <div class="icons">
+          <i class="fab fa-linkedin"></i>
+          <i class="fab fa-instagram"></i>
+          <i class="fab fa-twitter"></i>
+        </div>
+      </div>
+
+      <div class="box">
+        <img src="images/doc-5.jpg" alt="">
+        <h3>Dr sankar</h3>
+        <span>Our Expert</span>
+        <div class="icons">
+          <i class="fab fa-linkedin"></i>
+          <i class="fab fa-instagram"></i>
+          <i class="fab fa-twitter"></i>
+        </div>
+      </div>
+
+      <div class="box">
+        <img src="images/doc-6.jpg" alt="">
+        <h3>Dr vedavati</h3>
+        <span>Our Expert</span>
+        <div class="icons">
+          <i class="fab fa-linkedin"></i>
+          <i class="fab fa-instagram"></i>
+          <i class="fab fa-twitter"></i>
+        </div>
+      </div>
+
+    </div>
+
+  </section>
+  <!-- Doctors Section End -->
+
+  <!-- Services Section Start -->
+  <section id="Services" class="services">
+    <h1 class="heading">Our <span>Services</span></h1>
+
+    <div class="Container">
+
+      <div class="img">
+        <img src='https://i.postimg.cc/d3HShQx9/eye-doctor-with-female-patient-examination-modern-clinic-ophthalmologist-is-using-special-medical-eq.jpg'>
+        <h3>eye Care</h3>
+        <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Optio enim laborum ratione.xtitdtistististisitstiditsi5stitxycuvugkhkghdyduiigihohigufugigu</p>
+        <a href="#" class="btn">Read More <span class="fas fa-chevron-right"></span></a>
+      </div>
+
+      <div class="img">
+        <img src='https://i.postimg.cc/d3HShQx9/eye-doctor-with-female-patient-examination-modern-clinic-ophthalmologist-is-using-special-medical-eq.jpg'>
+
+        <h3>Dental care </h3>
+        <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Optio enim laborum ratione.</p>
+        <a href="#" class="btn">Read More <span class="fas fa-chevron-right"></span></a>
+      </div>
+
+      <div class="img">
+        <a href='https://postimg.cc/jnfh9TKW' target='_blank'><img src='https://i.postimg.cc/d3HShQx9/eye-doctor-with-female-patient-examination-modern-clinic-ophthalmologist-is-using-special-medical-eq.jpg' border='0' alt='eye-doctor-with-female-patient-examination-modern-clinic-ophthalmologist-is-using-special-medical-eq' /></a>
+        <h3>Medicines</h3>
+        <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Optio enim laborum ratione.</p>
+        <a href="#" class="btn">Read More <span class="fas fa-chevron-right"></span></a>
+      </div>
+
+      <div class="img">
+        <a href='https://postimg.cc/jnfh9TKW' target='_blank'><img src='https://i.postimg.cc/d3HShQx9/eye-doctor-with-female-patient-examination-modern-clinic-ophthalmologist-is-using-special-medical-eq.jpg' border='0' alt='eye-doctor-with-female-patient-examination-modern-clinic-ophthalmologist-is-using-special-medical-eq' /></a>
+        <h3>Bed Facility</h3>
+        <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Optio enim laborum ratione.</p>
+        <a href="#" class="btn">Read More <span class="fas fa-chevron-right"></span></a>
+      </div>
+
+      <div class="box"><a href='https://postimg.cc/jnfh9TKW' target='_blank'><img src='https://i.postimg.cc/d3HShQx9/eye-doctor-with-female-patient-examination-modern-clinic-ophthalmologist-is-using-special-medical-eq.jpg' border='0' alt='eye-doctor-with-female-patient-examination-modern-clinic-ophthalmologist-is-using-special-medical-eq' /></a>
+
+        <h3>Free Checkups</h3>
+        <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Optio enim laborum ratione.</p>
+        <a href="#" class="btn">Read More <span class="fas fa-chevron-right"></span></a>
+      </div>
+
+      <div class="img"><a href='https://postimg.cc/jnfh9TKW' target='_blank'><img src='https://i.postimg.cc/d3HShQx9/eye-doctor-with-female-patient-examination-modern-clinic-ophthalmologist-is-using-special-medical-eq.jpg' border='0' alt='eye-doctor-with-female-patient-examination-modern-clinic-ophthalmologist-is-using-special-medical-eq' /></a>
+
+        <h3>24/7 Ambulance</h3>
+        <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Optio enim laborum ratione.</p>
+        <a href="#" class="btn">Read More <span class="fas fa-chevron-right"></span></a>
+      </div>
+
+    </div>
+
+  </section>
+  <!-- Services Section End -->
+  <!--Facilities  Section start -->
+  <section id="Facilities" class="Facilities">
+    <h1 class="heading">Our <span>Facilities</span></h1>
+
+    <div class="Container">
+
+      <div class="img">
+        <a href='https://postimg.cc/zH5bp3Wn' target='_blank'><img src='https://i.postimg.cc/J0HNrkzd/Patient-Care-Banner.jpg' border='0' alt='Patient-Care-Banner' /></a>
+        <h3>Inpatient Care </h3>
+        <p>Inpatient services are medical treatments that require a patient to stay overnight or longer in a hospital or other healthcare facility. Examples include surgeries, childbirth, treatment of serious illnesses, and rehabilitation services. These services often involve around-the-clock monitoring and intensive care.
+          <br> * Surgeries<br>
+          * Rehabilitation Services<br>
+          * Acute Care<br>
+          * Nursing Homes</br>
+          </br></br></br>
+        </p>
+        <a href="#" class="btn">Learn More <span class="fas fa-chevron-right"></span></a>
+      </div>
+      <div class="img">
+        <a href='https://postimages.org/' target='_blank'><img src='https://i.postimg.cc/wxn5W0WK/medical-staff-professionals-group-in-uniform-vector-13968894.jpg' border='0' alt='medical-staff-professionals-group-in-uniform-vector-13968894' /></a>
+        <h3>Medical and Professional Staff</h3>
+        <p>Medical and professional staff in a healthcare setting encompasses a wide range of individuals who contribute to patient care and the functioning of the healthcare system. This includes doctors, nurses, therapists, technicians, and various administrative and managerial personnel. </br>
+        </p>
+        <a href="#" class="btn">Learn More <span class="fas fa-chevron-right"></span></a>
+      </div>
+      <div class="img">
+        <a href='https://postimg.cc/jwSbRbzz' target='_blank'><img src='https://i.postimg.cc/HxQs4WnP/MG-9830-copy.jpg' border='0' alt='MG-9830-copy' /></a>
+        <h3>blood bank and transfusion services </h3>
+        <p>A blood bank is a facility that collects, processes, stores, and distributes blood and blood products for transfusion, while a transfusion service focuses on the safe and effective administration of these products to patients. These services are crucial for treating blood loss, certain medical conditions, and other situations where blood transfusions are necessary.</p>
+        <a href="#" class="btn">Learn More <span class="fas fa-chevron-right"></span></a>
+      </div>
+      <div class="img">
+        <img src='https://i.postimg.cc/bwp2SbB2/medulanceambulance-1603609236774.jpg'>
+        <h3>24/7 Ambulance</h3>
+        <p>Ambulance services are a crucial part of hospital systems, providing pre-hospital care and transportation for patients experiencing medical emergencies. They play a vital role in stabilizing patients and transporting them to the hospital for definitive care.<br>
+          * Emergency Ambulance Services<br>
+          * Patient Transport Ambulances (PTAs)<br>
+          * Basic Life Support (BLS) Ambulances</br></br>
+        </p>
+        <a href="#" class="btn">Learn More <span class="fas fa-chevron-right"></span></a>
+      </div>
+      <div class="img">
+        <img src='https://i.postimg.cc/vZXKnr31/general-ward1.jpg' border='0' alt='general-ward1'>
+        <h3>wards</h3>
+        <p>In hospitals,"wards" are rooms or units designed for patients requiring specialized care beyond what's offered in a general ward. These units may include cardiac telemetry, step-down units.
+          <br>
+          * Intensive Care Units (ICUs)<br>
+          *General Medical Wards<br>
+
+        </p>
+      </div>
+      <!--Facilities Section end -->
+
+      <!-- Contact Us Section Start -->
+      <section id="Contact Us" class="contact">
+        <h1 class="heading">
+          If emergency <span>Contact</span> Us</h1>
+
+        <div class="row">
+
+          <div class="img">
+            <img src='https://i.postimg.cc/VsMN83RJ/images.jpg'>
+          </div>
+
+          <form action="">
+            <h3>your health house</h3>
+            <h4>Ooty Main Road Srikanteswar Nagar
+
+              NANJANGUDU
+              <br>
+
+              <span>
+
+                phone: 081351-85331221</span></br>
+              <span>
+                Mail: contact@gamil.com</span>
+            </h4>
+            <div class="icons">
+              <i class="fab fa-linkedin"></i>
+              <i class="fab fa-instagram"></i>
+              <i class="fab fa-twitter"></i>
+            </div>
+
+        </div>
+
+      </section>
+      <!-- contact Us Section End -->
+
+      <!-- Book Section Start -->
+      <section id="Book" class="book">
+        <h1 class="heading"><span>Book</span> Now</h1>
+
+        <div class="row">
+
+          <div class="img">
+            <img src='https://i.postimg.cc/d3HShQx9/eye-doctor-with-female-patient-examination-modern-clinic-ophthalmologist-is-using-special-medical-eq.jpg'>
+          </div>
+
+          <form action="">
+            <h3>Book Your Appointment</h3>
+            <input type="text" required placeholder="Your Name" class="book">
+            <input type="email" required placeholder="Your Email" class="book">
+            <input type="number" required placeholder="Your Number" class="book">
+            <input type="date" required palceholder="appointment" class="book">
+
+            <button class="btn">Submit <span class="fas fa-chevron-right"></span></button>
+          </form>
+
+        </div>
+
+      </section>
+      <!-- Book Section End -->
+
+      <script src="index.js"></script>
+
+</body>
+<script>
+    let Menu = document.querySelector("#menuBtn");
+let Navbar = document.querySelector(".navbar");
+
+Menu.onclick = () => {
+  Menu.classList.toggle("fa-times");
+  Navbar.classList.toggle("active");
+};
+
+window.onscroll = () => {
+  Menu.classList.remove("fa-times");
+  Navbar.classList.remove("active");
+  ThemeToggle.classList.remove("active");
+};
+
+</script>
+
+</html>

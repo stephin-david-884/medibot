@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Add Patient</title>
+  <link rel="stylesheet" href="/admin.css">
+  <style>
+    
+    .container {
+      max-width: 600px;
+      margin: auto;
+      background: rgb(255, 255, 255);
+      
+      padding: 25px;
+      border-radius: 8px;
+      margin-top: 70px;
+      box-shadow: 0px 2px 8px rgba(0,0,0,0.1);
+    }
+    h1 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    form {
+      display: grid;
+      grid-gap: 15px;
+      
+    }
+    input, select, textarea, button {
+      
+      padding: 10px;
+      font-size: 1rem;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+    button {
+      background: #4CAF50;
+      color: white;
+      border: none;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    button:hover {
+      background: #45a049;
+    }
+    .back-link {
+      display: block;
+      text-align: center;
+      margin-top: 15px;
+      text-decoration: none;
+      color: #333;
+    }
+    .back-link:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <%- include("../admin/partials/navbar") %>
+  <div class="container">
+    <h1>Add Patient</h1>
+    <form action="/admin/add-patient" method="POST">
+      <!-- Patient Name -->
+      <input type="text" name="name" placeholder="Patient Name" required />
+
+      <!-- Age -->
+      <input type="number" name="age" placeholder="Age" min="0" required />
+
+      <!-- Gender -->
+      <select name="gender" required>
+        <option value="" disabled selected>Gender</option>
+        <option value="Male">Male</option>
+        <option value="Female">Female</option>
+        <option value="Other">Other</option>
+      </select>
+
+      <!-- Phone Number -->
+      <input type="tel" name="phone" placeholder="Phone Number" pattern="[0-9]{10}" required />
+
+      <!-- Department -->
+      <select name="department" required>
+        <option value="" disabled selected>Department</option>
+        <option value="Physician">Physician</option>
+        <option value="Dermatology">Dermatology</option>
+        <option value="Neurology">Neurology</option>
+        <option value="Cardiology">Cardiology</option>
+        <option value="Psychiatrist">Psychiatrist</option>
+      </select>
+
+      <!-- Blood Group -->
+      <select name="bloodGroup" required>
+        <option value="" disabled selected>Blood Group</option>
+        <option value="A+">A+</option>
+        <option value="A-">A-</option>
+        <option value="B+">B+</option>
+        <option value="B-">B-</option>
+        <option value="O+">O+</option>
+        <option value="O-">O-</option>
+        <option value="AB+">AB+</option>
+        <option value="AB-">AB-</option>
+      </select>
+
+      <!-- <select name="room" required>
+        <option value="" disabled selected>Select Room</option>
+        <option value="R100">R100</option>
+        <option value="R101">R101</option>
+        ...
+        <option value="R110">R110</option>
+      </select> -->
+
+      <!-- Address -->
+      <textarea name="address" placeholder="Address" rows="3" required></textarea>
+
+      <!-- Submit -->
+      <button type="submit">Add Patient</button>
+    </form>
+
+    <a class="back-link" href="/admin/patients">View All Patients</a>
+  </div>
+</body>
+</html>

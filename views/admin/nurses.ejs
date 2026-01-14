@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Nurses</title>
+  <link rel="stylesheet" href="/admin.css">
+  <style>
+    
+    .container { max-width: 800px; margin: auto; }
+    form, table { background: #fff; padding: 20px; border-radius: 8px; margin-bottom: 20px; }
+    input, select, button {
+      padding: 10px; margin: 5px 0; width: 100%;
+      border: 1px solid #ccc; border-radius: 5px;
+    }
+    button { background: #4CAF50; color: white; border: none; cursor: pointer; }
+    button:hover { background: #45a049; }
+    table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+    th, td { border: 1px solid #ddd; padding: 10px; text-align: left; }
+    th { background: #4CAF50; color: white; }
+    tr:nth-child(even) { background: #f9f9f9; }
+  </style>
+</head>
+<body>
+  
+  <%- include("../admin/partials/navbar") %>
+  <div class="container">
+    <h1>Manage Nurses</h1>
+
+    <!-- Add Nurse Form -->
+    <form action="/admin/add-nurse" method="POST">
+      <input type="text" name="name" placeholder="Nurse Name" required />
+      <input type="email" name="email" placeholder="Email" required />
+      <input type="tel" name="phone" placeholder="Phone Number" required />
+
+      <!-- <select name="department" required>
+        <option value="" disabled selected>Select Department</option>
+        <option value="General">General</option>
+        <option value="Emergency">Emergency</option>
+        <option value="ICU">ICU</option>
+        <option value="Pediatrics">Pediatrics</option>
+      </select> -->
+
+      <input type="password" name="password" placeholder="Initial Password" required />
+
+      <button type="submit">Add Nurse</button>
+    </form>
+
+    <!-- Nurse List -->
+    <h2>All Nurses</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th><th>Email</th><th>Phone</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% if (nurses.length > 0) { %>
+          <% nurses.forEach(nurse => { %>
+            <tr>
+              <td><%= nurse.name %></td>
+              <td><%= nurse.email %></td>
+              <td><%= nurse.phone %></td>
+              <!-- <td><%= nurse.department %></td> -->
+            </tr>
+          <% }) %>
+        <% } else { %>
+          <tr><td colspan="4" style="text-align:center;">No nurses found</td></tr>
+        <% } %>
+      </tbody>
+    </table>
+  </div>
+</body>
+</html>

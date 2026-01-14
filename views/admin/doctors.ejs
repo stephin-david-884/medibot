@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Doctors</title>
+  <link rel="stylesheet" href="/admin.css">
+  <style>
+    
+    .container { max-width: 800px; margin: auto; margin-top: 50px;}
+    form, table { background: #fff; padding: 20px; border-radius: 8px; margin-bottom: 20px; }
+    input, select, button {
+      padding: 10px; margin: 5px 0; width: 100%;
+      border: 1px solid #ccc; border-radius: 5px;
+    }
+    button { background: #4CAF50; color: white; border: none; cursor: pointer; }
+    button:hover { background: #45a049; }
+    table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+    th, td { border: 1px solid #ddd; padding: 10px; text-align: left; }
+    th { background: #4CAF50; color: white; }
+    tr:nth-child(even) { background: #f9f9f9; }
+  </style>
+</head>
+<body>
+  <%- include("../admin/partials/navbar") %>
+  <div class="container">
+    <h1>Manage Doctors</h1>
+
+    <!-- Add Doctor Form -->
+    <form action="/admin/add-doctor" method="POST">
+      <input type="text" name="name" placeholder="Doctor Name" required />
+      <input type="email" name="email" placeholder="Email" required />
+      <input type="tel" name="phone" placeholder="Phone Number" required />
+
+      <select name="department" required>
+        <option value="" disabled selected>Select Department</option>
+        <option value="Physician">Physician</option>
+        <option value="Dermatology">Dermatology</option>
+        <option value="Neurology">Neurology</option>
+        <option value="Cardiology">Cardiology</option>
+        <option value="Psychiatrist">Psychiatrist</option>
+      </select>
+
+      <input type="password" name="password" placeholder="Initial Password" required />
+
+      <button type="submit">Add Doctor</button>
+    </form>
+
+    <!-- Doctor List -->
+    <h2>All Doctors</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th><th>Email</th><th>Phone</th><th>Department</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% if (doctors.length > 0) { %>
+          <% doctors.forEach(doctor => { %>
+            <tr>
+              <td><%= doctor.name %></td>
+              <td><%= doctor.email %></td>
+              <td><%= doctor.phone %></td>
+              <td><%= doctor.department %></td>
+            </tr>
+          <% }) %>
+        <% } else { %>
+          <tr><td colspan="4" style="text-align:center;">No doctors found</td></tr>
+        <% } %>
+      </tbody>
+    </table>
+  </div>
+</body>
+</html>
