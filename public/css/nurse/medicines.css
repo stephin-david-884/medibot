@@ -1,0 +1,82 @@
+/* Background */
+body {
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+  background-image: url('https://images.unsplash.com/photo-1584432810601-6c7f27d2362b?ixlib=rb-4.1.0&auto=format&fit=crop&q=60&w=1600');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  min-height: 100vh;
+}
+
+/* Navbar */
+.glass-navbar {
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+.glass-navbar .nav-link {
+  color: #f8f9fa;
+  transition: color 0.3s ease;
+}
+.glass-navbar .nav-link:hover {
+  color: #cceeff;
+}
+
+/* Glass Box */
+.glass-box {
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #121212;
+}
+
+/* Table */
+.glass-table {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  border-radius: 10px;
+}
+
+.glass-table th, .glass-table td {
+    background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  color: #0c0c0c;
+  vertical-align: top;
+}
+
+.table-light th {
+  color: #efebeb !important;
+  background-color: rgba(14, 14, 14, 0.61) !important;
+}
+
+/* List Styling */
+.med-list {
+  list-style: none;
+  padding-left: 0;
+  margin-bottom: 0;
+}
+.med-list li {
+  padding: 4px 0;
+  font-size: 1.1rem;
+}
+
+/* Time Badge */
+.time-badge {
+  font-weight: 600;
+  color: #155724;
+  background: #d4edda;
+  padding: 5px 10px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+}
+
+.small-muted {
+  color: #0d0d0d;
+  font-size: 0.9rem;
+}

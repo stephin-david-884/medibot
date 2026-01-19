@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title><%= title %></title>
+  <link rel="stylesheet" href="/css/doctor/dashboard.css"/>
+  <link
+  rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+  integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
+  crossorigin="anonymous"
+  referrerpolicy="no-referrer"
+/>
+
+
+</head>
+<body>
+  <div class="navbar">
+    <div class="logo"><i class="fas fa-stethoscope"></i> MEDIBOT</div>
+
+    <div class="menu">
+      <a href="/doctor/dashboard">Home</a>
+      <a href="/doctor/patients">Patients</a>
+      <a href="#">Help</a>
+      <a href="#">Profile</a>
+      <a href="/doctor/logout">Logout</a>
+    </div>
+  </div>
+
+  <div class="hero">
+    <h1> Dr. <%= doctor.name || 'Doctor' %></h1>
+    <p><%= doctor.department ? doctor.department : 'Department: General' %></p>
+    <p class="email"><%= doctor.email %></p>
+  </div>
+
+  <div class="container">
+    <div class="grid">
+      <div class="card">
+        <div class="icon"><i class="fas fa-user-injured"></i></div>
+        <h2>My Department Patients</h2>
+        <div class="stats"><%= stats.totalPatients %></div>
+        <p>Total patients in department</p>
+        <a href="/doctor/patients">View Patients</a>
+      </div>
+
+      <div class="card">
+        <div class="icon"><i class="fas fa-procedures"></i></div>
+        <h2>Admitted</h2>
+        <div class="stats"><%= stats.admittedCount %></div>
+        <p>Currently admitted</p>
+      </div>
+
+      <div class="card">
+        <div class="icon"><i class="fas fa-pills"></i></div>
+        <h2>Upcoming doses </h2>
+        <div class="stats"><%= stats.upcomingSoon %></div>
+        <p>Patients with dose in next hour</p>
+      </div>
+
+      <div class="card">
+        <div class="icon"><i class="fas fa-bolt"></i></div>
+        <h2>Quick Actions</h2>
+        <ul class="list">
+          <li>💊 Update prescriptions</li>
+          <li>🗒️ Add medical notes</li>
+          <li>📅 Manage schedules</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- small patient table preview -->
+    <div style="margin-top:28px;">
+      <div class="card">
+        <h3>Patient snapshot</h3>
+        <div class="table-wrapper">
+          <table class="styled-table">
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Room</th>
+                <th>Admitted</th>
+                <th>Next Dose</th>
+              </tr>
+            </thead>
+            <tbody>
+              <% if (patients && patients.length) { %>
+                <% patients.slice(0,8).forEach(p => { %>
+                  <tr>
+                    <td>
+                      <strong><%= p.name %></strong><br />
+                      <small><%= p.disease %></small>
+                    </td>
+                    <td><%= p.room %></td>
+                    <td>
+                      <span class="badge <%= p.admitted ? 'yes' : 'no' %>">
+                        <%= p.admitted ? "Yes" : "No" %>
+                      </span>
+                    </td>
+                    <td><%= p.nextDoseLabel %></td>
+                  </tr>
+                <% }) %>
+              <% } else { %>
+                <tr>
+                  <td colspan="4" style="text-align:center; padding:18px; color:#777">No patients found</td>
+                </tr>
+              <% } %>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
