@@ -86,24 +86,36 @@
             <td><%= patient.admitted ? "Yes" : "No" %></td>
             <td>
               <% if (patient.admitted && !patient.room) { %>
-                <!-- Room allotment dropdown -->
                 <form action="/admin/patients/<%= patient.id %>/assign-room" method="POST">
-                  <select style="margin-right: 5px; padding: 8px 12px; border: 1px solid #ccc; border-radius: 5px; font-size: 14px; background-color: #f8f9fa; cursor: pointer; transition: border-color 0.3s;" name="room" required>
-                    <% for (let i = 100; i <= 110; i++) { 
-                        const roomNo = "R" + i;
+                  <select name="room" required
+                    style="margin-right:5px;padding:8px 12px;border:1px solid #ccc;border-radius:5px;font-size:14px;">
+                    
+                    <%
+                      const rooms = ["A","B","C","D","E","F","G","H","I","J"];
+                    %>
+
+                    <% for (const roomNo of rooms) { 
                         const isTaken = patients.some(p => p.room === roomNo);
                     %>
                       <option value="<%= roomNo %>" <%= isTaken ? "disabled" : "" %>>
-                        <%= roomNo %> <%= isTaken ? "(Occupied)" : "" %>
+                         <%= roomNo %> <%= isTaken ? "(Occupied)" : "" %>
                       </option>
                     <% } %>
                   </select>
-                  <button type="submit" style="background-color: #007bff; color: white; padding: 8px 13px; border: none; border-radius: 5px; cursor: pointer; font-size: 13px; transition: background-color 0.3s;">Allot</button>
+
+                  <button type="submit"
+                    style="background:#007bff;color:white;padding:8px 13px;border:none;border-radius:5px;">
+                    Allot
+                  </button>
                 </form>
+
               <% } else if (patient.room) { %>
-                <%= patient.room %>
+                Room <%= patient.room %>
                 <form action="/admin/patients/<%= patient.id %>/deassign-room" method="POST" style="display:inline;">
-                  <button type="submit" style="background-color: #dc3545; color: white; padding: 8px 13px; border: none; border-radius: 5px; cursor: pointer; font-size: 13px; transition: background-color 0.3s;">De-allot</button>
+                  <button type="submit"
+                    style="background:#dc3545;color:white;padding:8px 13px;border:none;border-radius:5px;">
+                    De-allot
+                  </button>
                 </form>
               <% } else { %>
                 -
