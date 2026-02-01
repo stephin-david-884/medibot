@@ -1,9 +1,9 @@
-const db = require("../config/firebase");
+const robotDb = require("../config/firebaseRobot");
 
 const RobotSchedule = {
 
   async initializeRobot() {
-    await db.ref("RoboticVehicle").update({
+    await robotDb.ref("RoboticVehile").update({
       BOXA: "CLOSED",
       BOXB: "CLOSED"
     });
@@ -12,12 +12,14 @@ const RobotSchedule = {
   async assignDelivery(time, room) {
     if (!time || !room) return;
 
-    await db.ref(`RoboticVehicle/Timings/${time}`).set(room);
+    // Hardware format: Timings/HH:MM = "A" | "B" | "AB"
+    await robotDb.ref(`RoboticVehile/Timings/${time}`).set(String(room));
   },
 
   async removeDelivery(time) {
     if (!time) return;
-    await db.ref(`RoboticVehicle/Timings/${time}`).remove();
+
+    await robotDb.ref(`RoboticVehile/Timings/${time}`).remove();
   }
 
 };

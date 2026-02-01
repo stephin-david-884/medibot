@@ -170,21 +170,14 @@ exports.assignToRobot = async (req, res) => {
 
 exports.assignToRobot = async (req, res) => {
   try {
-    const { time, room, box } = req.body;
+    const { time, room } = req.body;
 
-    if (!time || !room || !box) {
+    if (!time || !room) {
       return res.status(400).send("Invalid robot assignment");
     }
 
-    // 1️⃣ Ensure BOXA / BOXB defaults exist
-    await ensureRobotDefaults();
-
-    // 2️⃣ Write timing → box mapping
-    // Hardware expects: Timings/HH:MM = "A" or "B"
-    await db.ref(`RoboticVehicle/Timings/${time}`).set(String(room));
-
-    // 3️⃣ DO NOT touch BOXA / BOXB state here
-    // Robot firmware updates those
+    // Push to ROBOT Firebase
+    await RobotSchedule.assignDelivery(time, room);
 
     return res.redirect("/nurse/medicines");
   } catch (err) {
@@ -192,4 +185,5 @@ exports.assignToRobot = async (req, res) => {
     return res.status(500).send("Failed to assign robot timing");
   }
 };
+
 
